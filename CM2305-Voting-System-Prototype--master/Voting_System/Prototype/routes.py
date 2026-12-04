@@ -60,24 +60,29 @@ def register():
             return redirect(url_for('two_factor_setup'))
     return render_template('register.html', title="Register" ,form=form)
 
-
 @app.route("/vote", methods=['GET','POST'])
 @login_required
 def vote():
     if current_user.check_vote_eligibility() & current_user.check_has_voted():
         form = SubmitVoteForm()
-        #generates a form based on the political parties in the political party table
         parties = sorted(
             PoliticalParty.query.all(),
-            key=lambda p: (1 if 'abstain' in p.Name.lower() else 0, p.Name)
+            key=lambda p: (1 if ('abstain' in p.Name.lower() or '棄權' in p.Name) else 0, p.Name)
         )
-        form.chosenParty.choices = [(p.UId, p.Name) for p in parties]
+        en_choices = []
+        for p in parties:
+            display_name = p.Name
+            if 'abstain' in display_name.lower() or '棄權' in display_name:
+                display_name = 'Abstain / No Confidence'
+            else:
+                display_name = display_name.replace('內閣', 'Cabinet')
+            en_choices.append((p.UId, display_name))
+        form.chosenParty.choices = en_choices
+
         if request.method == 'POST':
             timestamp = datetime.datetime.now()
-            #creates vote object with the users choice of political party
             vote = Vote(PoliticalPartyID=form.chosenParty.data, VoteTimestamp=timestamp)
             db.session.add(vote)
-            #executes a custom sql statement to make the user HasVoted column = 1
             current_user.user_has_voted()
             db.session.commit()
             return redirect(url_for('vote_confirmed'))
@@ -120,7 +125,6 @@ def qrcode():
 def unauthorised():
     return render_template('unauthorised.html', title="Unauthorised")
 
-
 @app.route("/home", methods=['GET', 'POST'])
 @login_required
 def home():
@@ -147,8 +151,7 @@ def logout():
 def alreadyvoted():
     return render_template('already_voted.html', title='Already Voted')
 
-
-#####CYMRAEG########
+#####CYMRAEG (TRADITIONAL CHINESE)########
 @app.route('/cartref')
 def cartref():
     return render_template('cartref.html', title='首頁')
@@ -195,15 +198,24 @@ def dilysu_dau_ffactor():
 def Pleidleisiwch():
     if current_user.check_vote_eligibility() & current_user.check_has_voted():
         form = Pleidleisio()
-        #generates a form based on the political parties in the political party table
-        form.chosenParty.choices = [(PoliticalParty.UId, PoliticalParty.Name) for PoliticalParty in PoliticalParty.query.all()]
-        parties = PoliticalParty.query.all()
+        parties = sorted(
+            PoliticalParty.query.all(),
+            key=lambda p: (1 if ('abstain' in p.Name.lower() or '棄權' in p.Name) else 0, p.Name)
+        )
+        zh_choices = []
+        for p in parties:
+            display_name = p.Name
+            if 'abstain' in display_name.lower() or '棄權' in display_name:
+                display_name = '棄權 / 不信任票'
+            else:
+                display_name = display_name.replace('Cabinet', '內閣').replace('cabinet', '內閣')
+            zh_choices.append((p.UId, display_name))
+        form.chosenParty.choices = zh_choices
+
         if request.method == 'POST':
             timestamp = datetime.datetime.now()
-            #creates vote object with the users choice of political party
             vote = Vote(PoliticalPartyID=form.chosenParty.data, VoteTimestamp=timestamp)
             db.session.add(vote)
-            #executes a custom sql statement to make the user HasVoted column = 1
             current_user.user_has_voted()
             db.session.commit()
             return redirect(url_for('diolch'))
@@ -211,7 +223,7 @@ def Pleidleisiwch():
     elif current_user.check_vote_eligibility() == False:
         return redirect(url_for('hebgofrestru'))
     elif current_user.check_has_voted() == False:
-            return redirect(url_for('wedipleidleisio'))
+        return redirect(url_for('wedipleidleisio'))
 
 @app.route('/hebgofrestru')
 def hebgofrestru():
@@ -227,4 +239,4 @@ def diolch():
 
 @app.context_processor
 def inject_admin_url():
-    return dict(admin_url=os.environ.get('ADMIN_URL', 'https://comp3500sef-1-admin.onrender.com'))
+    return dict(admin_url=os.environ.get('ADMIN_URL', 'https://onrender.com'))
