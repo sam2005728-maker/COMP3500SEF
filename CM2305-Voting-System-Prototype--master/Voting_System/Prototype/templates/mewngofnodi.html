@@ -3,7 +3,7 @@
 <!-- If user clicks login by mistake, there is a quick link to the register page -->
 <div>
   <p class="text-muted">
-    Bydd rhaid i chi gofrestru cyn mewngofnodi. <a class="ml-2" href="{{ url_for('cofrestrwch') }}">Cofrestrwch Yma</a>
+    您必須先註冊才能登入。 <a class="ml-2" href="{{ url_for('cofrestrwch') }}">按此註冊</a>
   </p>
 </div>
 
@@ -11,7 +11,7 @@
 <form action="" method="POST">
   {{ form.hidden_tag() }}
   <fieldset class="form-group">
-    <legend class="border-bottom mb-4">Mewngofnodwch</legend>
+    <legend class="border-bottom mb-4">登入</legend>
 <!-- using bootstap for clearer error messages and more aestetically pleasing UI -->
 <!-- The email field of the login form -->
     <div class="form-group">
@@ -64,9 +64,7 @@
     {{ form.useremail.label }}
     {{ form.useremail}}
     <br>
-    <small>* Mesur wrth-sbam yw hon. Bydd robot yn gweld mai enw'r maes yw 'useremail' ac
-      felly bydd yn llenwi'r maes efo ebost. Oherwydd bod rhaid i hon fod yn wag, ni fydd y
-      ffurflen yn gael ei brosesu
+    <small>* 此為防垃圾郵件（防機器人）驗證措施。自動機器人看到欄位名稱為 'useremail' 時會自動填入電郵地址。由於此欄位必須保持空白，系統將不會處理包含內容的表單（請勿填寫此欄）。
     </small>
       </div>
 
