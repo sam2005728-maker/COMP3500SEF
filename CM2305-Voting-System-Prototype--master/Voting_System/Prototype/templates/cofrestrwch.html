@@ -3,9 +3,9 @@
 
 <!--if user already has an account then there's a quick link
 to the login page -->
-<div
+<div>
   <p class="text-muted">
-    Os rydych yn barod wedi cofrestru, <a class="ml-2" href="{{ url_for('mewngofnodi') }}">Mewngofnodwch yma</a>
+    如果您已經註冊帳戶，請 <a class="ml-2" href="{{ url_for('mewngofnodi') }}">按此登入</a>
   </p>
 </div>
 
@@ -13,7 +13,7 @@ to the login page -->
   <form method="POST" action="">
   {{ form.hidden_tag() }}
   <fieldset class="form-group">
-    <legend class="border-bottom mb-4">Cofrestrwch i Bleidleisio</legend>
+    <legend class="border-bottom mb-4">註冊以進行投票</legend>
 
 <!-- first name field -->
     <div class="form-group">
