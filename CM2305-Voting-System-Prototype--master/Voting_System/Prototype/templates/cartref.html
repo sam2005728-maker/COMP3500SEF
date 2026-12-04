@@ -2,19 +2,19 @@
 {% block content %}
 <!--if the user is logged in, they'll be able to access the vote page-->
 {% if current_user.is_authenticated %}
-  <button><a class="" href="{{ url_for('Pleidleisiwch') }}">Pleidleisiwch yma</a></button>
+  <button><a class="" href="{{ url_for('Pleidleisiwch') }}">按此投票</a></button>
 
 <!-- This is what the user sees before logging in -->
 {% else %}
-<h2>Croeso i ein System Pleidleisio Ar-Lein</h2>
-<p>Mewngofnodwch neu Cofrestrwch i bleidleisio</p>
+<h2>歡迎來到我們的網上投票系統</h2>
+<p>請登入或註冊以進行投票</p>
 
-<button><a class="" href="{{ url_for('mewngofnodi') }}">Mewngofnodi</a></button>
+<button><a class="" href="{{ url_for('mewngofnodi') }}">登入</a></button>
 <br>
 <br>
-<button><a class="" href="{{ url_for('cofrestrwch') }}">Cofrestrwch</a></button>
+<button><a class="" href="{{ url_for('cofrestrwch') }}">註冊</a></button>
 <br>
 <br>
-<a href="{{url_for('index')}}">This page is also availible in English</a>
+<a href="{{url_for('index')}}">This page is also available in English</a>
 {% endif %}
 {% endblock content %}
