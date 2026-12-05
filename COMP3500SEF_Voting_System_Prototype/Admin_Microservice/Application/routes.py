@@ -166,3 +166,14 @@ def delete_candidate(uid):
         db.session.commit()
         flash("Cabinet deleted!", "success")
     return redirect(url_for('add_candidate'))
+
+@app.route("/delete_election/<int:election_id>", methods=['POST'])
+@login_required
+def delete_election(election_id):
+    election = Election.query.get(election_id)
+    if election:
+        db.session.delete(election)
+        db.session.commit()
+        flash("Election deleted!", "success")
+    return redirect(url_for('view_election'))
+
