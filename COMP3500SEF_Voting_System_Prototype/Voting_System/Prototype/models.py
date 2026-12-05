@@ -75,3 +75,11 @@ class Vote(db.Model):
 
     def __repr__(self):
         return f"Vote('{self.VoteId}', '{self.PoliticalPartyID}', '{self.VoteTimestamp}')"
+
+
+class Election(db.Model):
+    __tablename__ = 'Election'
+    Id = db.Column(db.Integer, primary_key=True)
+    Name = db.Column(db.String(255), nullable=False)
+    StartDate = db.Column(db.DateTime, nullable=False)
+    EndDate = db.Column(db.DateTime, nullable=False)
