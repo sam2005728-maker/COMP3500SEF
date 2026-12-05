@@ -239,4 +239,4 @@ def diolch():
 
 @app.context_processor
 def inject_admin_url():
-    return dict(admin_url=os.environ.get('ADMIN_URL', 'https://onrender.com'))
+    return dict(admin_url=os.environ.get('ADMIN_URL', 'https://comp3500sef-1-admin.onrender.com'))
