@@ -12,7 +12,7 @@ import datetime
 import time
 from Prototype import app, db, mail, votedb
 from Prototype.forms import loginForm, registrationForm, SubmitVoteForm, Mewngofnodi, Cofrestrwch, Pleidleisio
-from Prototype.models import Users, PoliticalParty, Vote
+from Prototype.models import Users, PoliticalParty, Vote, Election
 from flask_login import login_user, current_user, logout_user, login_required
 from flask_mail import Message
 from sqlalchemy.sql.schema import MetaData, Table
@@ -50,7 +50,7 @@ def login():
 def register():
     form = registrationForm()
     if request.method == 'POST':
-        if form.validate_on_submit()& (db.session.query(db.session.query(Users).filter_by(Email=form.email.data).exists()).scalar() == False):
+        if form.validate_on_submit() & (db.session.query(db.session.query(Users).filter_by(Email=form.email.data).exists()).scalar() == False):
             hashed_password = hashlib.sha256(form.password.data.encode()).hexdigest()
             user = Users(Email=form.email.data, PwdHash=hashed_password)
             db.session.add(user)
@@ -63,6 +63,16 @@ def register():
 @app.route("/vote", methods=['GET','POST'])
 @login_required
 def vote():
+    latest_election = Election.query.order_by(Election.Id.desc()).first()
+    if latest_election:
+        now_hk = datetime.datetime.utcnow() + timedelta(hours=8)
+        if now_hk < latest_election.StartDate:
+            flash(f"Voting has not started yet! Starts at {latest_election.StartDate.strftime('%Y-%m-%d %H:%M')}.", "danger")
+            return redirect(url_for('index'))
+        elif now_hk > latest_election.EndDate:
+            flash(f"Voting has ended! Ended at {latest_election.EndDate.strftime('%Y-%m-%d %H:%M')}.", "danger")
+            return redirect(url_for('index'))
+
     if current_user.check_vote_eligibility() & current_user.check_has_voted():
         form = SubmitVoteForm()
         parties = sorted(
@@ -80,7 +90,11 @@ def vote():
         form.chosenParty.choices = en_choices
 
         if request.method == 'POST':
-            timestamp = datetime.datetime.now()
+            if not form.chosenParty.data or form.chosenParty.data == 'None':
+                flash("Error: You must choose 1 option before submitting!", "danger")
+                return redirect(url_for('vote'))
+
+            timestamp = datetime.datetime.utcnow() + timedelta(hours=8)
             vote = Vote(PoliticalPartyID=form.chosenParty.data, VoteTimestamp=timestamp)
             db.session.add(vote)
             current_user.user_has_voted()
@@ -92,30 +106,28 @@ def vote():
     elif current_user.check_has_voted() == False:
         return redirect(url_for('alreadyvoted'))
 
-#USERS ARE REDIRECTED TO 2FA PAGE WHEN THEY REGISTER
 @app.route("/twofactor")
 def two_factor_setup():
-	if 'email' not in session:
-		return redirect(url_for('index'))
-	user = Users.query.filter_by(Email=session['email']).first()
-	if user is None:
-		return redirect(url_for('index'))
-	return render_template('two-factor-setup.html', title='2FA')
+    if 'email' not in session:
+        return redirect(url_for('index'))
+    user = Users.query.filter_by(Email=session['email']).first()
+    if user is None:
+        return redirect(url_for('index'))
+    return render_template('two-factor-setup.html', title='2FA')
 
-#THIS GENERATES THE QR CODE FOR THE 2FA
 @app.route("/qrcode")
 def qrcode():
-	if 'email' not in session:
-		abort(404)
-	user = Users.query.filter_by(Email=session['email']).first()
-	if user is None:
-		abort(404)
-	del session['email']
+    if 'email' not in session:
+        abort(404)
+    user = Users.query.filter_by(Email=session['email']).first()
+    if user is None:
+        abort(404)
+    del session['email']
 
-	url = pyqrcode.create(user.get_totp_uri())
-	stream = BytesIO()
-	url.svg(stream, scale=5)
-	return stream.getvalue(), 200, {
+    url = pyqrcode.create(user.get_totp_uri())
+    stream = BytesIO()
+    url.svg(stream, scale=5)
+    return stream.getvalue(), 200, {
         'Content-Type': 'image/svg+xml',
         'Cache-Control': 'no-cache, no-store, must-revalidate',
         'Pragma': 'no-cache',
@@ -144,13 +156,12 @@ def vote_confirmed():
 
 @app.route("/logout")
 def logout():
-	logout_user()
-	return redirect(url_for('index'))
+    logout_user()
+    return redirect(url_for('index'))
 
 @app.route('/alreadyvoted', methods=['GET', 'POST'])
 def alreadyvoted():
     return render_template('already_voted.html', title='Already Voted')
-
 #####CYMRAEG (TRADITIONAL CHINESE)########
 @app.route('/cartref')
 def cartref():
@@ -174,7 +185,7 @@ def mewngofnodi():
 def cofrestrwch():
     form = Cofrestrwch()
     if request.method == 'POST':
-        if form.validate_on_submit()& (db.session.query(db.session.query(Users).filter_by(Email=form.email.data).exists()).scalar() == False):
+        if form.validate_on_submit() & (db.session.query(db.session.query(Users).filter_by(Email=form.email.data).exists()).scalar() == False):
             hashed_password = hashlib.sha256(form.password.data.encode()).hexdigest()
             user = Users(Email=form.email.data, PwdHash=hashed_password)
             db.session.add(user)
@@ -186,16 +197,26 @@ def cofrestrwch():
 
 @app.route("/dwyffactor")
 def dilysu_dau_ffactor():
-	if 'email' not in session:
-		return redirect(url_for('cartref'))
-	user = Users.query.filter_by(Email=session['email']).first()
-	if user is None:
-		return redirect(url_for('cartref'))
-	return render_template('dilysu_dau_ffactor.html', title='雙重驗證')
+    if 'email' not in session:
+        return redirect(url_for('cartref'))
+    user = Users.query.filter_by(Email=session['email']).first()
+    if user is None:
+        return redirect(url_for('cartref'))
+    return render_template('dilysu_dau_ffactor.html', title='雙重驗證')
 
 @app.route("/Pleidleisiwch", methods=['GET','POST'])
 @login_required
 def Pleidleisiwch():
+    latest_election = Election.query.order_by(Election.Id.desc()).first()
+    if latest_election:
+        now_hk = datetime.datetime.utcnow() + timedelta(hours=8)
+        if now_hk < latest_election.StartDate:
+            flash(f"投票尚未開始！開始時間為 {latest_election.StartDate.strftime('%Y-%m-%d %H:%M')}。", "danger")
+            return redirect(url_for('cartref'))
+        elif now_hk > latest_election.EndDate:
+            flash(f"投票已經結束！結束時間為 {latest_election.EndDate.strftime('%Y-%m-%d %H:%M')}。", "danger")
+            return redirect(url_for('cartref'))
+
     if current_user.check_vote_eligibility() & current_user.check_has_voted():
         form = Pleidleisio()
         parties = sorted(
@@ -213,7 +234,11 @@ def Pleidleisiwch():
         form.chosenParty.choices = zh_choices
 
         if request.method == 'POST':
-            timestamp = datetime.datetime.now()
+            if not form.chosenParty.data or form.chosenParty.data == 'None':
+                flash("錯誤：送出前您必須選擇 1 個選項！", "danger")
+                return redirect(url_for('Pleidleisiwch'))
+
+            timestamp = datetime.datetime.utcnow() + timedelta(hours=8)
             vote = Vote(PoliticalPartyID=form.chosenParty.data, VoteTimestamp=timestamp)
             db.session.add(vote)
             current_user.user_has_voted()
@@ -239,4 +264,4 @@ def diolch():
 
 @app.context_processor
 def inject_admin_url():
-    return dict(admin_url=os.environ.get('ADMIN_URL', 'https://comp3500sef-1-admin.onrender.com'))
+    return dict(admin_url=os.environ.get('ADMIN_URL', 'https://onrender.com'))
