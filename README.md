@@ -41,8 +41,9 @@ cd COMP3500SEF/COMP3500SEF_Voting_System_Prototype
 * **For Student Voting System:**
   *(Note: The original prototype contained over 96 redundant packages. We used `pipreqs` to extract only the essential dependencies compatible with Python 3.12 into `requirements_real_useful.txt`.)*
   ```bash
-  cd "../Student Voting System"
+  cd ../Voting_System
   pip install -r requirements_real_useful.txt
+  
   ```
 
 ---
