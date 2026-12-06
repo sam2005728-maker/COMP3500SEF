@@ -29,7 +29,7 @@ Download and install **Python 3.12** ([python.org](https://python.org)).
 ### 2. Install Required Packages
 Clone the repository and navigate to the prototype directory:
 ```bash
-git clone https://github.com
+git clone https://github.com/sam2005728-maker/COMP3500SEF.git
 cd COMP3500SEF/COMP3500SEF_Voting_System_Prototype
 ```
 
