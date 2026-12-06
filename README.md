@@ -1,6 +1,7 @@
 # Election Management and Voting System (COMP3500SEF Group 59)
 
-A web-based mobile voting system designed for secondary schools to manage elections for class presidents, student council groups, and Parent-Teacher Association (PTA) presidents. Includes a proxy voting feature ("Help Vote") to assist users with illnesses or disabilities.
+A web-based mobile voting system designed for secondary schools to manage elections for class presidents, student council groups, and Parent-Teacher Association (PTA) presidents.
+
 
 ## 🌐 Cloud Deployment Architecture
 * **Web Hosting:** Deployed on **Render**
