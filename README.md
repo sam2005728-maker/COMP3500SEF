@@ -75,8 +75,9 @@ python wsgi.py
 
 ### Terminal 2: Start the Student & Parent Voting System
 ```bash
-cd "COMP3500SEF_Voting_System_Prototype/Student Voting System"
+cd COMP3500SEF_Voting_System_Prototype/Voting_System
 python run.py
+
 ```
 
 ### Access the Web Interface
