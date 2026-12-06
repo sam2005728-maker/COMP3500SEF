@@ -1,75 +1,91 @@
-Download Python 3.12, then install package by
+# Election Management and Voting System (COMP3500SEF Group 59)
 
-cd to Admin_Microservice run:
-pip install -r requirements.txt
- 
-cd to Student Voting System run:
-pip install -r requirements_real_useful.txt
+A web-based mobile voting system designed for secondary schools to manage elections for class presidents, student council groups, and Parent-Teacher Association (PTA) presidents. Includes a proxy voting feature ("Help Vote") to assist users with illnesses or disabilities.
 
-Explain:
+## 🌐 Cloud Deployment Architecture
+* **Web Hosting:** Deployed on **Render**
+* **Cloud Database:** MySQL hosted on **Aiven**
+* **Local Development & Testing:** VS Code, Python 3.12, MySQL Server 8.0, and XAMPP (phpMyAdmin)
 
-Since the prototype is 6 years old and it was probably using Python 3.7 back then 6 years ago, its Python version is too old and it stopped updating so its lack of protection and compatibility, so we need to first download Python 3.12 to run it well in vs code.
+---
 
-Therefore, its package also need update compatible with Python 3.12 such as:
+## 📁 Project Structure
+```text
+COMP3500SEF/
+└── COMP3500SEF_Voting_System_Prototype/
+    ├── Admin_Microservice/          # Admin portal (Entry point: wsgi.py)
+    └── Student Voting System/       # Student & Parent voting portal (Entry point: run.py)
+```
 
-Under Admin_Microservice:
+---
 
-requirements.txt
+## ⚙️ Step 1: Environment & Dependency Setup
 
-cffi>=1.16.0
-click>=7.0
-cryptography>=41.0.0
-Flask==1.1.1
-Flask-Login==0.4.1
-Flask-SQLAlchemy==2.4.1
-Flask-WTF==0.14.2
-itsdangerous==1.1.0
-Jinja2==2.10.3
-MarkupSafe==1.1.1
-pycparser==2.19
-PyMySQL==0.9.3
-six>=1.16.0
-SQLAlchemy==1.3.11
-Werkzeug==0.16.0
-WTForms==2.2.1
-matplotlib
-Under Voting_System: 
+### 1. Install Python 3.12
+Download and install **Python 3.12** ([python.org](https://python.org)).
+> **Why Python 3.12?** The legacy prototype (`CM2305-Voting-System-Prototype`) was built 6 years ago using Python 3.7, which has reached end-of-life. Upgrading to Python 3.12 ensures security patches and compatibility in VS Code.
 
-Its have over 96 package need to download and its lack of performance so i used pipreqs to find clean and useful package compatible with Python 3.12 and renamed it to requirements_real_useful.txt:
+### 2. Install Required Packages
+Clone the repository and navigate to the prototype directory:
+```bash
+git clone https://github.com
+cd COMP3500SEF/COMP3500SEF_Voting_System_Prototype
+```
 
-Flask==1.1.1
-flask_login==0.4.1
-flask_mail==0.10.0
-Flask_SQLAlchemy==2.4.1
-Flask_WTF==0.14.2
-mysql-connector-python>=8.0.29
-onetimepass==1.0.1
-pyqrcode==1.2.1
-SQLAlchemy==1.3.11
-Werkzeug==0.16.0
-WTForms==2.2.1
-Jinja2>=3.0.3,<3.1.0
-MarkupSafe>=2.0.1,<2.1.0
+* **For Admin Microservice:**
+  ```bash
+  cd Admin_Microservice
+  pip install -r requirements.txt
+  ```
+* **For Student Voting System:**
+  *(Note: The original prototype contained over 96 redundant packages. We used `pipreqs` to extract only the essential dependencies compatible with Python 3.12 into `requirements_real_useful.txt`.)*
+  ```bash
+  cd "../Student Voting System"
+  pip install -r requirements_real_useful.txt
+  ```
 
+---
 
-Database setup:
+## 🗄️ Step 2: Local Database Setup (MySQL & phpMyAdmin)
 
-Download MySQL Server 8.0: https://dev.mysql.com/downloads/installer/ (565.9M)
+1. **Install MySQL Server 8.0:** Download from [MySQL Official Installer](https://dev.mysql.com/downloads/installer/) and set the root password to `root`.
+2. **Install XAMPP (for phpMyAdmin):** Download from [Apache Friends](https://apachefriends.org) (select **Apache** and **phpMyAdmin** during installation).
+3. **Configure phpMyAdmin:**
+   * Open `C:\xampp\phpMyAdmin\config.inc.php`.
+   * Update the database password setting to `root`.
+   * Open **XAMPP Control Panel** and start the **Apache** service.
+4. **Create Database:**
+   * Go to `http://localhost/phpmyadmin/` in your browser.
+   * Create a new database named **`votedb`** (must match the prototype's database configuration).
+   * *(If an `.sql` backup file is provided in the folder, import it into `votedb`; otherwise, Flask-SQLAlchemy will initialize the schema upon startup.)*
 
-Download XAMPP for phpMyAdmin: https://www.apachefriends.org/zh_tw/download.html (8.0.30 / PHP 8.0.30) (only select Apache and phpMyAdmin)
+---
 
-Open XAMPP configuration at C:\xampp\phpMyAdmin\config.inc.php and update the password to root, and we can start the apache server for phpmyadmin.
+## 🚀 Step 3: Run the Application
 
-Enter http://localhost/phpmyadmin/ to manage database data more easily by website interface.
+Because the system uses a microservice architecture, you need to open **two separate terminals** in VS Code:
 
-Explain:
+### Terminal 1: Start the Admin Microservice
+```bash
+cd COMP3500SEF_Voting_System_Prototype/Admin_Microservice
+python wsgi.py
+```
 
-Since the prototype is using SQL language, we need to download MySQL Server 8.0 to insert, delete or update data.
-
-Then, access phpMyAdmin to create a new database more easily, named votedb which matches the prototype database name.
-
-Start the website: 
-
-cd to Admin_Microservice and run: python wsgi.py
-cd to Voting_System and run:
+### Terminal 2: Start the Student & Parent Voting System
+```bash
+cd "COMP3500SEF_Voting_System_Prototype/Student Voting System"
 python run.py
+```
+
+### Access the Web Interface
+Once both servers are running, open your browser (or mobile emulator at 20:9 aspect ratio) and navigate to the local URLs displayed in your terminals (e.g., `http://127.0.0.1:5000` and `http://127.0.0.1:5001`).
+
+---
+
+## 👥 Group 59 Members
+* **Ho Man Hai** (`s1457420`) - Group Leader
+* **Yan Yu Sum** (`s1452484`)
+* **Shi Lui Shing** (`s1457418`)
+* **KE Ertan** (`s1300411`)
+* **Mo Hai** (`s1449810`)
+* **Chang Ting Kwan** (`s1451369`)
