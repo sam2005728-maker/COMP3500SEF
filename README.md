@@ -15,7 +15,7 @@ A web-based mobile voting system designed for secondary schools to manage electi
 COMP3500SEF/
 └── COMP3500SEF_Voting_System_Prototype/
     ├── Admin_Microservice/          # Admin portal (Entry point: wsgi.py)
-    └── Student Voting System/       # Student & Parent voting portal (Entry point: run.py)
+    └── Voting_System/               # Student & Parent voting portal (Entry point: run.py)
 ```
 
 ---
