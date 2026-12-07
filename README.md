@@ -4,8 +4,6 @@ A web-based mobile voting system designed for secondary schools to manage electi
 
 We provide **two ways** to access and test our system: **Option 1 (Online Cloud Web via Render)** and **Option 2 (Localhost Setup via VS Code & XAMPP)**.
 
-admin security code: 123gpa444
-
 ---
 
 ## 🌐 Option 1: Online Cloud Deployment (Render + Aiven)
