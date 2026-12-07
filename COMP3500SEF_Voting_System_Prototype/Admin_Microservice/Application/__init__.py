@@ -9,7 +9,7 @@ app.config['SECRET_KEY'] = 'de7f35de261b964a421d1f296a151bf76ecffe5207861827'
 
 app.config['SQLALCHEMY_DATABASE_URI'] = os.environ.get(
     'DATABASE_URL', 
-    'mysql+pymysql://root:PASSWORD@localhost:3306/votedb'
+    'mysql+pymysql://root:root@localhost:3306/votedb'
 )
 
 db = SQLAlchemy(app)
