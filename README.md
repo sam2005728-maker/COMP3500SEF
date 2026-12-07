@@ -32,7 +32,7 @@ COMP3500SEF/
    > *Why Python 3.12?* The original prototype (`CM2305-Voting-System-Prototype`) was built 6 years ago on Python 3.7 (now end-of-life). Upgrading to Python 3.12 ensures security patches and package compatibility in VS Code.
 2. **Clone Repository & Install Packages:**
    ```bash
-   git clone https://github.com
+   git clone https://github.com/sam2005728-maker/COMP3500SEF.git
    cd COMP3500SEF/COMP3500SEF_Voting_System_Prototype
    ```
    * **For Admin Microservice:**
