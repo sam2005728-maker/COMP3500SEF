@@ -30,7 +30,7 @@ if db_url:
         database=parsed_url.path[1:] if parsed_url.path else "defaultdb"
     )
 else:
-    app.config['SQLALCHEMY_DATABASE_URI'] = 'mysql+pymysql://root:PASSWORD@localhost:3306/votedb'
+    app.config['SQLALCHEMY_DATABASE_URI'] = 'mysql+pymysql://root:root@localhost:3306/votedb'
     votedb = mysql.connector.connect(
         host="localhost",
         user="root",
