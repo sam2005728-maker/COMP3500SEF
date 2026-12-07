@@ -67,17 +67,17 @@ cd COMP3500SEF/COMP3500SEF_Voting_System_Prototype
 
 Because the system uses a microservice architecture, you need to open **two separate terminals** in VS Code:
 
-### Terminal 1: Start the Admin Microservice
-```bash
-cd COMP3500SEF_Voting_System_Prototype/Admin_Microservice
-python wsgi.py
-```
-
-### Terminal 2: Start the Student & Parent Voting System
+### Terminal 1: Start the Student & Parent Voting System
 ```bash
 cd COMP3500SEF_Voting_System_Prototype/Voting_System
 python run.py
 
+```
+
+### Terminal 2: Start the Admin Microservice
+```bash
+cd COMP3500SEF_Voting_System_Prototype/Admin_Microservice
+python wsgi.py
 ```
 
 ### Access the Web Interface
