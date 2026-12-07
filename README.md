@@ -10,7 +10,7 @@ We provide **two ways** to access and test our system: **Option 1 (Online Cloud 
 
 You can test the live deployed system directly in your browser without any local installation:
 * **Student & Parent Voting Portal:** [https://comp3500sef.onrender.com](https://comp3500sef.onrender.com)
-* **Admin (Officials) Portal:** [https://comp3500sef-1-admin.onrender.com](https://comp3500sef-1-admin.onrender.com)
+* **Admin (Officials) Portal:** [https://comp3500sef-1-admin.onrender.com](https://comp3500sef-1-admin.onrender.com) (Admin Secret Code is: 123gpa444)
 
 > **⏳ Note on Loading Time:** Both services are hosted on Render's free tier. If the servers have been idle, the initial page load may take **30–50 seconds** to wake up. Please wait patiently for the first load, thank you.
 
